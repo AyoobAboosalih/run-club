@@ -833,3 +833,16 @@ body:has(.block-grid) {
     border-bottom: 0;
   }
 }
+
+/* ── Short tab labels on phones ─────────── */
+.tab-short {
+  display: none;
+}
+@media (max-width: 900px) {
+  .tab-full {
+    display: none;
+  }
+  .tab-short {
+    display: inline;
+  }
+}

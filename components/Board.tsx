@@ -51,7 +51,15 @@ export default function Board({ block }: { block: Block }) {
             style={s.alignRight ? { marginLeft: "auto" } : undefined}
             onClick={() => setCur(s.id)}
           >
-            {s.tab} <i>{s.tabSub}</i>
+            {s.tabShort ? (
+              <>
+                <span className="tab-full">{s.tab}</span>
+                <span className="tab-short">{s.tabShort}</span>
+              </>
+            ) : (
+              s.tab
+            )}{" "}
+            <i>{s.tabSub}</i>
           </button>
         ))}
       </nav>

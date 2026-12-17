@@ -30,6 +30,8 @@ export interface Column {
 export interface Session {
   id: string;
   tab: string;
+  /** Shorter tab label used on phones, e.g. "Wk1". Falls back to `tab`. */
+  tabShort?: string;
   tabSub?: string;
   /** Shown in the "Date" chip in the banner. */
   date?: string;
