@@ -5,7 +5,7 @@ import { gymAccessories } from "../gym-accessories";
 export const weeks: Session[] = [
   {
     id: "week-1",
-    tab: "Week 1",
+    tab: "Wk1",
     focus: "Week 1",
     columns: [
       {
@@ -62,7 +62,7 @@ export const weeks: Session[] = [
   },
   {
     id: "week-2",
-    tab: "Week 2",
+    tab: "Wk2",
     focus: "Week 2",
     columns: [
       {
@@ -119,7 +119,7 @@ export const weeks: Session[] = [
   },
   {
     id: "week-3",
-    tab: "Week 3",
+    tab: "Wk3",
     focus: "Week 3",
     columns: [
       {
@@ -176,7 +176,7 @@ export const weeks: Session[] = [
   },
   {
     id: "week-4",
-    tab: "Week 4",
+    tab: "Wk4",
     focus: "Week 4",
     columns: [
       {

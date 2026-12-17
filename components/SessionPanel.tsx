@@ -1,4 +1,5 @@
 import type { Session } from "@/data/types";
+import ExerciseBlockView from "./ExerciseBlockView";
 
 interface Props {
   session: Session;
@@ -20,48 +21,7 @@ export default function SessionPanel({ session, active, onPlayVideo }: Props) {
           </div>
           <div className="blocks">
             {col.blocks.map((block, bi) => (
-              <div className="block" key={bi}>
-                <div className="block-tag">
-                  <span className="num">{bi + 1}</span>
-                  <h3>{block.title}</h3>
-                  {block.rest && (
-                    <span className="rest">
-                      <span className="dot"></span>
-                      <span className="rt">{block.rest}</span>
-                    </span>
-                  )}
-                </div>
-                <table>
-                  <thead>
-                    <tr>
-                      {block.columns.map((h, hi) => (
-                        <th key={hi}>{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {block.rows.map((row, ri) => (
-                      <tr key={ri}>
-                        {row.video ? (
-                          <td
-                            className="ex-video"
-                            role="button"
-                            tabIndex={0}
-                            onClick={() => onPlayVideo(row.video!)}
-                            onKeyDown={(e) => e.key === "Enter" && onPlayVideo(row.video!)}
-                          >
-                            {row.name}
-                          </td>
-                        ) : (
-                          <td>{row.name}</td>
-                        )}
-                        <td className="dose">{row.dose}</td>
-                        <td className="wt">{row.weight}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <ExerciseBlockView key={bi} block={block} number={bi + 1} onPlayVideo={onPlayVideo} />
             ))}
           </div>
         </section>
