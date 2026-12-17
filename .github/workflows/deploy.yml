@@ -1,44 +1,58 @@
-name: Deploy to GitHub Pages
+name: Deploy to gh-pages
 
+# Runs only when started by hand: Actions tab → "Deploy to gh-pages" → Run workflow.
+# It builds the chosen branch (main by default) and commits the static site to gh-pages,
+# which GitHub Pages serves. Pushing to main never deploys on its own.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
+  group: deploy-gh-pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out the branch to deploy
+        uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
       - run: npm ci
-      - run: npm run build
+
+      - name: Build static site
+        run: npm run build
         env:
           # The site is served from https://<user>.github.io/<repo>/
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
           NEXT_TELEMETRY_DISABLED: 1
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: out
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Check out gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Replace gh-pages contents with the build
+        run: |
+          cd gh-pages
+          # Keep a custom-domain file if one is ever added.
+          if [ -f CNAME ]; then cp CNAME ../out/CNAME; fi
+          git rm -rq --ignore-unmatch .
+          cp -r ../out/. .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "gh-pages already matches this build; nothing to deploy."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Deploy ${GITHUB_REF_NAME} @ ${GITHUB_SHA::7}"
+          git push origin gh-pages

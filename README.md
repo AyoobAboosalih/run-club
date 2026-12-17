@@ -48,7 +48,15 @@ Then open http://localhost:3000. On the board pages, keys `1`–`9` jump to a ta
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds a static export (`out/`) on every push to `main` and publishes it
-to GitHub Pages at `https://<user>.github.io/run-club/`.
-To turn it on once: open the repo's **Settings → Pages**, and under **Build and deployment** set the
-**Source** to **GitHub Actions**.
+`main` is for testing, and the live site is served from the **`gh-pages`** branch. Pushing to `main`
+never changes the live site.
+
+To publish:
+
+1. Check the change locally (`npm run dev`, or `npm run build` then `npm start`).
+2. On GitHub, open **Actions → Deploy to gh-pages → Run workflow**, choose the branch (usually `main`)
+   and run it.
+
+The workflow builds the static site and commits it to `gh-pages`, replacing what was there. GitHub
+Pages then serves it at `https://<user>.github.io/run-club/`. To roll back, revert the latest commit on
+`gh-pages`.
