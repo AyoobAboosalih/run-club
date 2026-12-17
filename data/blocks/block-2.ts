@@ -51,9 +51,9 @@ export const weeks: Session[] = [
           {
             title: "Intervals (2 sets)",
             rest: "Rest 3 min · Between Rounds",
-            columns: ["Exercise", "Work : Rest", "Rounds"],
+            columns: ["Exercise", "Work : Active Jog", "Rounds"],
             rows: [
-              { name: "Moderate - High Intensity pace", dose: "2 min : 1 min", weight: "3" },
+              { name: "Moderate - High Intensity pace", dose: "3 min : 1 min", weight: "3" },
             ],
           },
         ],
@@ -108,9 +108,9 @@ export const weeks: Session[] = [
           {
             title: "Intervals (2 sets)",
             rest: "Rest 3 min · Between Rounds",
-            columns: ["Exercise", "Work : Rest", "Rounds"],
+            columns: ["Exercise", "Work : Active Jog", "Rounds"],
             rows: [
-              { name: "Moderate - High Intensity pace", dose: "2 min : 45 sec", weight: "3" },
+              { name: "Moderate - High Intensity pace", dose: "3 min : 1 min", weight: "3" },
             ],
           },
         ],
@@ -165,9 +165,9 @@ export const weeks: Session[] = [
           {
             title: "Intervals (2 sets)",
             rest: "Rest 3 min · Between Rounds",
-            columns: ["Exercise", "Work : Rest", "Rounds"],
+            columns: ["Exercise", "Work : Active Jog", "Rounds"],
             rows: [
-              { name: "Moderate - High Intensity pace", dose: "2 min : 30 sec", weight: "3" },
+              { name: "Moderate - High Intensity pace", dose: "3 min : 1 min", weight: "3" },
             ],
           },
         ],
