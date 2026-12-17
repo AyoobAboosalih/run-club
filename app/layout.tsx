@@ -20,8 +20,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${barlow.variable}`}>
-      <body>{children}</body>
+    // suppressHydrationWarning: browser extensions (e.g. Scribe, Grammarly) add attributes to
+    // <html>/<body> before React loads. This only silences attribute mismatches on these two tags.
+    <html lang="en" className={`${inter.variable} ${barlow.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

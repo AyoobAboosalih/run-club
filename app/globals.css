@@ -734,6 +734,30 @@ body:has(.block-grid) {
     0 0 0 1px rgba(208, 200, 180, 0.45),
     0 14px 40px rgba(175, 154, 96, 0.35);
 }
+.block-tile-badge {
+  position: absolute;
+  top: clamp(14px, 1.6vw, 24px);
+  right: clamp(14px, 1.6vw, 24px);
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--blue-hot);
+  font-size: clamp(10px, 0.75vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.block-tile-badge::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--blue-hot);
+  box-shadow: 0 0 8px var(--blue-hot);
+}
 .block-tile.current .block-tile-label {
   color: rgba(255, 255, 255, 0.8);
 }
