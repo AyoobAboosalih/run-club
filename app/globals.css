@@ -846,3 +846,75 @@ body:has(.block-grid) {
     display: inline;
   }
 }
+
+/* ── Phones ─────────────────────────────── */
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+  /* Banner: wordmark on top, chips + clock on a full-width row below. */
+  .banner {
+    padding: 12px 14px;
+  }
+  .banner-right {
+    width: 100%;
+    gap: 8px;
+  }
+  .chip {
+    padding: 6px 10px;
+  }
+  .clock {
+    margin-left: auto;
+    padding-left: 12px;
+  }
+  footer {
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+    gap: 12px;
+  }
+
+  /* Landing page: blocks as full-width cards stacked from the top. */
+  .block-grid {
+    grid-template-columns: 1fr;
+    align-self: stretch;
+    align-content: start;
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .block-tile {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "num label"
+      "num name";
+    align-items: end;
+    column-gap: 18px;
+    row-gap: 4px;
+    padding: 18px 20px;
+  }
+  .block-tile-num {
+    grid-area: num;
+    align-self: center;
+    font-size: 72px;
+    margin: 0;
+  }
+  .block-tile-label {
+    grid-area: label;
+    font-size: 10px;
+  }
+  .block-tile-name {
+    grid-area: name;
+    align-self: start;
+    font-size: 20px;
+  }
+  .block-tile-badge {
+    top: 12px;
+    right: 12px;
+    font-size: 9px;
+  }
+  /* The footer note just repeats the page's purpose; drop it to keep one tidy line. */
+  body:has(.block-grid) #footNote {
+    display: none;
+  }
+}

@@ -3,13 +3,15 @@ import Clock from "./Clock";
 
 interface Props {
   tagline: string;
-  /** Date and session chips (board pages only). */
-  chips?: { date?: string; focus?: string };
+  /** Session chip (board pages only). */
+  chips?: { focus?: string };
   /** Show the "← All blocks" link back to the landing page. */
   backLink?: boolean;
+  /** Where the "Gym Accessories" link goes (landing page only). */
+  gymLink?: string;
 }
 
-export default function Banner({ tagline, chips, backLink }: Props) {
+export default function Banner({ tagline, chips, backLink, gymLink }: Props) {
   return (
     <div className="banner">
       <div className="brand">
@@ -28,17 +30,17 @@ export default function Banner({ tagline, chips, backLink }: Props) {
             <small>All blocks</small>
           </Link>
         )}
+        {gymLink && (
+          <Link href={gymLink} className="chip back-link">
+            <b>Gym</b>
+            <small>Accessories →</small>
+          </Link>
+        )}
         {chips && (
-          <>
-            <div className="chip">
-              <b>{chips.date || "—"}</b>
-              <small>Date</small>
-            </div>
-            <div className="chip">
-              <b>{chips.focus || "—"}</b>
-              <small>Session</small>
-            </div>
-          </>
+          <div className="chip">
+            <b>{chips.focus || "—"}</b>
+            <small>Session</small>
+          </div>
         )}
         <Clock />
       </div>

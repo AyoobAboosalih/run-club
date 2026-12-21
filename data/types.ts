@@ -33,8 +33,6 @@ export interface Session {
   /** Shorter tab label used on phones, e.g. "Wk1". Falls back to `tab`. */
   tabShort?: string;
   tabSub?: string;
-  /** Shown in the "Date" chip in the banner. */
-  date?: string;
   /** Shown in the "Session" chip in the banner. */
   focus?: string;
   /** Note shown on the right of the footer. */

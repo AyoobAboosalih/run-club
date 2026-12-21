@@ -15,6 +15,17 @@ export default function Board({ block }: { block: Block }) {
   const closeVideo = useCallback(() => setVideo(null), []);
   const active = sessions.find((s) => s.id === cur) ?? sessions[0];
 
+  // Open the session named in the URL hash (e.g. #gym from the landing page).
+  useEffect(() => {
+    const fromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (sessions.some((s) => s.id === id)) setCur(id);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, [sessions]);
+
   // Keyboard: 1-9 jump to a session, ←/→ cycle (off while the video is open).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -37,7 +48,7 @@ export default function Board({ block }: { block: Block }) {
     <>
       <Banner
         tagline={`Block ${block.number} · ${block.name}`}
-        chips={{ date: active.date, focus: active.focus }}
+        chips={{ focus: active.focus }}
         backLink
       />
 

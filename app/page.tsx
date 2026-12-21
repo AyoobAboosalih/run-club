@@ -6,7 +6,7 @@ import { blocks, currentBlock } from "@/data";
 export default function Home() {
   return (
     <>
-      <Banner tagline="Training Blocks" />
+      <Banner tagline="Training Blocks" gymLink={`/blocks/${currentBlock}/#gym`} />
       <main>
         <div className="block-grid">
           {blocks.map((b) => (

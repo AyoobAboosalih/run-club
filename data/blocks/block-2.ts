@@ -109,7 +109,7 @@ export const weeks: Session[] = [
         blocks: [
           {
             title: "Intervals (2 sets)",
-            rest: "Rest 3 min · Between Rounds",
+            rest: "Rest 2 min · Between Rounds",
             columns: ["Exercise", "Work : Active Jog", "Rounds"],
             rows: [
               { name: "Moderate - High Intensity pace", dose: "3 min : 1 min", weight: "3" },
@@ -167,7 +167,7 @@ export const weeks: Session[] = [
         blocks: [
           {
             title: "Intervals (2 sets)",
-            rest: "Rest 3 min · Between Rounds",
+            rest: "Rest 1 min · Between Rounds",
             columns: ["Exercise", "Work : Active Jog", "Rounds"],
             rows: [
               { name: "Moderate - High Intensity pace", dose: "3 min : 1 min", weight: "3" },
@@ -225,7 +225,7 @@ export const weeks: Session[] = [
         blocks: [
           {
             title: "Partner Intervals",
-            rest: "Rest 3 min · Between Rounds",
+            rest: "Rest 1 min · Between Rounds",
             columns: ["Exercise", "Work : Rest", "Rounds"],
             rows: [
               { name: "In Teams of 2 (You go I go)", dose: "400m", weight: "5" },
